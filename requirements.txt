@@ -8,6 +8,8 @@ fire
 fuzzywuzzy
 openai
 
+baostock
+
 scikit-learn==1.6.1
 xgboost==3.0.0
 catboost==1.2.8

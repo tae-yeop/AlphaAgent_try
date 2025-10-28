@@ -724,16 +724,24 @@ class APIBackend:
             if LLM_SETTINGS.log_llm_chat_content:
                 logger.info(f"{LogColors.CYAN}Response:{resp}{LogColors.END}", tag="llm_messages")
         else:
+            # Check if model is a reasoning model (o1, o3 series) which don't support temperature and penalties
+            is_reasoning_model = any(model.startswith(prefix) for prefix in ['o1', 'o3'])
+            
             kwargs = dict(
                 model=model,
                 messages=messages,
-                max_tokens=max_tokens,
-                temperature=temperature,
+                max_completion_tokens=max_tokens,  # Changed from max_tokens to max_completion_tokens for newer models
                 stream=self.chat_stream,
-                seed=self.chat_seed,
-                frequency_penalty=frequency_penalty,
-                presence_penalty=presence_penalty,
             )
+            
+            # Only add these parameters if NOT a reasoning model
+            if not is_reasoning_model:
+                kwargs.update({
+                    "temperature": temperature,
+                    "seed": self.chat_seed,
+                    "frequency_penalty": frequency_penalty,
+                    "presence_penalty": presence_penalty,
+                })
             
             if json_mode:
                 if add_json_in_prompt:
