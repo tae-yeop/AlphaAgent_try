@@ -190,3 +190,5 @@ alphaagent/scenarios/data_mining/
 alphaagent/scenarios/general_model/
 alphaagent/scenarios/kaggle/
 backend/
+# repomix full-codebase dumps (LLM context, not source)
+repomix-output*.xml
